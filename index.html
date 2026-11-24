@@ -3,30 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Daniil Stoljar | Front-End Developer</title>
+    <title>Daniil Stoljar | Junior Developer · IT Support</title>
     <meta
       name="description"
-      content="Playful, animated portfolio of Daniil Stoljar – Front-End
-Developer and Tallinn University student. Projects, skills, and contact."
+      content="The character sheet of Daniil Stoljar, junior developer and IT support specialist in Tallinn. TypeScript and Rust projects, an IT support internship at Eesti Energia / Enefit, and a final year of CS at Tallinn University."
     />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/
-all.min.css"
-      referrerpolicy="no-referrer"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip-link" href="#about">Skip to content</a>
+    <a class="skip-link" href="#background">Skip to content</a>
+
     <nav class="navbar" aria-label="Primary">
       <div class="container nav-wrap">
+        <a class="nav-sigil" href="#top" aria-label="Back to top">◆ DS</a>
         <ul class="nav-links" role="list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#quests">Quest Log</a></li>
+          <li><a href="#skills">Skill Trees</a></li>
+          <li><a href="#artifacts">Artifacts</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
         <button
@@ -34,73 +40,164 @@ all.min.css"
           class="icon-btn"
           type="button"
           aria-pressed="false"
-          aria-label="Toggle dark mode"
+          aria-label="Switch between night and parchment mode"
         >
-          <span class="theme-icon" aria-hidden="true"> </span>
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-text">Night</span>
         </button>
       </div>
     </nav>
-    <header class="hero">
-      <div aria-hidden="true" class="blob blob-1"></div>
-      <div aria-hidden="true" class="blob blob-2"></div>
-      <div class="container hero-inner">
-        <h1>Hi, I’m <span class="grad-text">Daniil Stoljar</span></h1>
-        <p id="typing" class="typing" aria-live="polite">Front-End Developer</p>
-        <div class="cta-row">
-          <a href="#projects" class="button ripple">See Projects</a>
-          <a href="#contact" class="button ghost ripple">Contact Me</a>
+
+    <header id="top" class="hero">
+      <div class="container">
+        <div class="sheet" role="presentation">
+          <span class="sheet-corner tl" aria-hidden="true"></span>
+          <span class="sheet-corner tr" aria-hidden="true"></span>
+          <span class="sheet-corner bl" aria-hidden="true"></span>
+          <span class="sheet-corner br" aria-hidden="true"></span>
+
+          <p class="sheet-eyebrow">— Character Sheet —</p>
+          <h1 class="sheet-name">Daniil Stoljar</h1>
+          <p id="typing" class="sheet-class">
+            <span class="class-label">Class:</span>
+            <span id="typing-text">Junior Developer</span><span class="caret" aria-hidden="true"></span>
+          </p>
+
+          <div class="attributes" role="list" aria-label="Character attributes">
+            <div class="attr" role="listitem">
+              <span class="attr-name">Logic</span>
+              <span class="attr-score">16</span>
+              <span class="attr-mod">+3</span>
+            </div>
+            <div class="attr" role="listitem">
+              <span class="attr-name">Craft</span>
+              <span class="attr-score">15</span>
+              <span class="attr-mod">+2</span>
+            </div>
+            <div class="attr" role="listitem">
+              <span class="attr-name">Curiosity</span>
+              <span class="attr-score">18</span>
+              <span class="attr-mod">+4</span>
+            </div>
+            <div class="attr" role="listitem">
+              <span class="attr-name">Grit</span>
+              <span class="attr-score">16</span>
+              <span class="attr-mod">+3</span>
+            </div>
+            <div class="attr" role="listitem">
+              <span class="attr-name">Teamwork</span>
+              <span class="attr-score">15</span>
+              <span class="attr-mod">+2</span>
+            </div>
+            <div class="attr" role="listitem">
+              <span class="attr-name">Calm</span>
+              <span class="attr-score">17</span>
+              <span class="attr-mod">+3</span>
+            </div>
+          </div>
+
+          <div class="xp-block">
+            <div class="xp-labels">
+              <span class="xp-title">Experience</span>
+              <span class="xp-detail mono">Apprentice → Adventurer</span>
+            </div>
+            <div
+              class="xp-bar"
+              role="progressbar"
+              aria-label="Experience toward next level"
+              aria-valuenow="72"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span class="xp-fill"></span>
+            </div>
+          </div>
+
+          <dl class="quick-stats">
+            <div class="qs">
+              <dt>Base of operations</dt>
+              <dd>Tallinn, Estonia</dd>
+            </div>
+            <div class="qs">
+              <dt>Tongues spoken</dt>
+              <dd>Russian (native) · Estonian (C1) · English (fluent)</dd>
+            </div>
+            <div class="qs">
+              <dt>Status</dt>
+              <dd><span class="status-dot" aria-hidden="true"></span>Open to quests</dd>
+            </div>
+          </dl>
+
+          <div class="cta-row">
+            <a href="#artifacts" class="button">View Artifacts</a>
+            <a href="#contact" class="button ghost">Send a Message</a>
+          </div>
         </div>
       </div>
     </header>
+
     <main>
-      <section id="about" class="section fade-in">
-        <div class="container">
-          <h2>About Me</h2>
+      <section id="background" class="section fade-in">
+        <div class="container narrow">
+          <h2 class="section-title"><span aria-hidden="true">◆</span> Background <span aria-hidden="true">◆</span></h2>
           <p class="lead">
-            I’m a Computer Science student at Tallinn University who enjoys
-            turning ideas into delightful web experiences with
-            <strong>HTML</strong>, <strong>CSS</strong>, and
-            <strong>JavaScript</strong>. Currently interning as an
-            <strong>IT Support Specialist at Enefit</strong>, where I apply
-            technical problem-solving in a real enterprise environment. My time
-            in the Estonian Defence Forces as a medevac team member taught me
-            resilience, teamwork, and calm under pressure — the same mindset I
-            bring to code.
+            A final-year Computer Science student at Tallinn University,
+            graduating in spring 2027. I build with <strong>TypeScript</strong>
+            and, lately, <strong>Rust</strong>, and my thesis runs open-weight
+            LLMs on weather sensor data. From February to June 2026 I was an
+            <strong>IT Support Specialist intern at Eesti Energia / Enefit</strong>,
+            on the first-line service desk for a group of over 5,000 employees.
+            Earlier, conscript service in the <strong>Estonian Defence Forces</strong>
+            as a medevac team member granted permanent buffs to teamwork and
+            staying calm under pressure.
           </p>
-          <div class="languages">
-            <span class="lang-label">Languages</span>
-            <ul class="lang-list" role="list">
-              <li>
-                <span class="lang-name">Russian</span>
-                <span class="lang-level">Mother tongue</span>
-              </li>
-              <li>
-                <span class="lang-name">Estonian</span>
-                <span class="lang-level">Native <span class="lang-cert">C1 Certified</span></span>
-              </li>
-              <li>
-                <span class="lang-name">English</span>
-                <span class="lang-level">Fluent</span>
-              </li>
-            </ul>
-          </div>
         </div>
       </section>
 
-      <section id="experience" class="section fade-in">
-        <div class="container">
-          <h2>Experience</h2>
-          <div class="timeline">
-            <article class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-body">
-                <div class="timeline-header">
-                  <h3>IT Support Specialist <span class="timeline-company">@ Enefit</span></h3>
-                  <span class="timeline-date">Feb 2026 – Jun 2026</span>
-                </div>
-                <p>Internship providing technical support in an enterprise environment, troubleshooting hardware and software issues, and assisting users across the organisation.</p>
-                <span class="timeline-badge">Internship</span>
+      <section id="quests" class="section fade-in">
+        <div class="container narrow">
+          <h2 class="section-title"><span aria-hidden="true">◆</span> Quest Log <span aria-hidden="true">◆</span></h2>
+          <div class="quests">
+            <!-- To add a quest: copy an <article class="quest"> block.
+                 Use class="quest open" + "◇ Available" status for ongoing/open entries,
+                 plain class="quest" + "✓ Completed" for finished ones. Newest on top. -->
+            <article class="quest">
+              <div class="quest-head">
+                <h3>IT Support Specialist (internship) <span class="quest-giver">@ Eesti Energia / Enefit</span></h3>
+                <span class="quest-status done mono">✓ Completed</span>
               </div>
+              <p class="quest-meta mono">Main quest · Feb 2026 to Jun 2026 · Tallinn</p>
+              <p>
+                First-line service desk for the whole group, over 5,000
+                employees. Handled around 40 Jira Service Management requests a
+                day within SLA, managed accounts and access in Active Directory
+                and Entra ID, and set up devices with Intune and SCCM. Led an
+                urgent access project across InfoSec, networking, Linux admins
+                and DevOps, and wrote Confluence guides that turn recurring
+                fixes into steps anyone can follow.
+              </p>
+            </article>
+            <article class="quest">
+              <div class="quest-head">
+                <h3>Medevac Team Member <span class="quest-giver">@ Estonian Defence Forces</span></h3>
+                <span class="quest-status done mono">✓ Completed</span>
+              </div>
+              <p class="quest-meta mono">Prior campaign · Conscript service</p>
+              <p>
+                Served on a medical evacuation team. Trained to act fast, work
+                as a unit, and keep a clear head when it matters most.
+              </p>
+            </article>
+            <article class="quest open">
+              <div class="quest-head">
+                <h3>Your Project Here</h3>
+                <span class="quest-status mono">◇ Available</span>
+              </div>
+              <p class="quest-meta mono">Side quest or main story, inquire within</p>
+              <p>
+                Seeking the next chapter: junior developer or IT support roles
+                in Tallinn, where curiosity and craft are welcome. <a class="inline-link" href="#contact">Offer a quest →</a>
+              </p>
             </article>
           </div>
         </div>
@@ -108,137 +205,148 @@ all.min.css"
 
       <section id="skills" class="section fade-in">
         <div class="container">
-          <h2>Skills</h2>
-          <div class="skill-groups">
-            <div class="skill-group">
-              <span class="skill-group-label">Languages</span>
-              <ul class="skills-list" role="list">
-                <li><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML5</li>
-                <li><i class="fa-brands fa-css3-alt" aria-hidden="true"></i> CSS3</li>
-                <li><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</li>
-                <li><i class="fa-solid fa-code" aria-hidden="true"></i> TypeScript</li>
-                <li><i class="fa-brands fa-python" aria-hidden="true"></i> Python</li>
-                <li><i class="fa-solid fa-database" aria-hidden="true"></i> SQL</li>
+          <h2 class="section-title"><span aria-hidden="true">◆</span> Skill Trees <span aria-hidden="true">◆</span></h2>
+          <div class="skill-trees">
+            <!-- To add a skill: add an <li> inside the right tree.
+                 To add a whole tree: copy a <div class="tree"> block — the grid
+                 redistributes automatically. Skills you're still learning go in
+                 "Currently Levelling" with class="perk-learning". -->
+            <div class="tree">
+              <h3 class="tree-name">School of Languages</h3>
+              <ul class="perks" role="list">
+                <li>TypeScript</li>
+                <li>JavaScript</li>
+                <li>HTML</li>
+                <li>CSS</li>
               </ul>
             </div>
-            <div class="skill-group">
-              <span class="skill-group-label">Frameworks &amp; Libraries</span>
-              <ul class="skills-list" role="list">
-                <li><i class="fa-brands fa-react" aria-hidden="true"></i> React</li>
-                <li><i class="fa-solid fa-n" aria-hidden="true"></i> Next.js</li>
-                <li><i class="fa-brands fa-node-js" aria-hidden="true"></i> Node.js</li>
-                <li><i class="fa-solid fa-wind" aria-hidden="true"></i> Tailwind CSS</li>
+            <div class="tree">
+              <h3 class="tree-name">School of Frameworks</h3>
+              <ul class="perks" role="list">
+                <li>React</li>
+                <li>Next.js</li>
+                <li>Node.js</li>
+                <li>Express</li>
               </ul>
             </div>
-            <div class="skill-group">
-              <span class="skill-group-label">Tools &amp; Platforms</span>
-              <ul class="skills-list" role="list">
-                <li><i class="fa-brands fa-git-alt" aria-hidden="true"></i> Git &amp; GitHub</li>
-                <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> Vite</li>
-                <li><i class="fa-solid fa-database" aria-hidden="true"></i> Supabase</li>
-                <li><i class="fa-brands fa-figma" aria-hidden="true"></i> Figma</li>
-                <li><i class="fa-brands fa-docker" aria-hidden="true"></i> Docker</li>
-                <li><i class="fa-brands fa-npm" aria-hidden="true"></i> npm</li>
+            <div class="tree">
+              <h3 class="tree-name">School of Tools</h3>
+              <ul class="perks" role="list">
+                <li>Git &amp; GitHub</li>
+                <li>Vite</li>
+                <li>Vitest</li>
+                <li>Docker</li>
+                <li>Electron</li>
+                <li>Linux</li>
               </ul>
             </div>
-            <div class="skill-group">
-              <span class="skill-group-label">Currently Learning</span>
-              <ul class="skills-list" role="list">
-                <li class="skill-learning"><i class="fa-brands fa-linux" aria-hidden="true"></i> Linux</li>
+            <div class="tree">
+              <h3 class="tree-name">School of IT Support</h3>
+              <ul class="perks" role="list">
+                <li>Jira Service Management</li>
+                <li>Microsoft 365</li>
+                <li>Microsoft Intune</li>
+                <li>Active Directory</li>
+                <li>Microsoft Entra ID</li>
+                <li>Confluence</li>
+              </ul>
+            </div>
+            <div class="tree">
+              <h3 class="tree-name">From University Projects</h3>
+              <ul class="perks" role="list">
+                <li>Python</li>
+                <li>Tailwind CSS</li>
+                <li>Supabase</li>
+                <li>Figma</li>
+              </ul>
+            </div>
+            <div class="tree">
+              <h3 class="tree-name">Currently Levelling</h3>
+              <ul class="perks" role="list">
+                <li class="perk-learning">SQL <span class="perk-xp mono">refreshing…</span></li>
+                <li class="perk-learning">Rust <span class="perk-xp mono">XP gaining…</span></li>
+                <li class="perk-learning">Svelte <span class="perk-xp mono">XP gaining…</span></li>
               </ul>
             </div>
           </div>
         </div>
       </section>
-      <section id="projects" class="section fade-in">
+
+      <section id="artifacts" class="section fade-in">
         <div class="container">
-          <h2>Projects</h2>
+          <h2 class="section-title"><span aria-hidden="true">◆</span> Crafted Artifacts <span aria-hidden="true">◆</span></h2>
           <div class="cards">
-            <article class="project-card tilt">
-              <h3>ToDo App</h3>
-              <p>
-                A to-do list application built with React, TypeScript, and 3
-                Vite, allowing users to add and manage tasks.
+            <!-- To add a project: copy an <article class="item-card"> block.
+                 item-type line = "Artifact · <tech stack>". Grid handles any count.
+                 When a repo goes public, replace the note with an
+                 "Inspect on GitHub" link (class="link"). -->
+            <article class="item-card">
+              <p class="item-type mono">Artifact · TypeScript + Vite + PixiJS + Vitest</p>
+              <h3>tall-io</h3>
+              <p class="item-desc">
+                A real-time strategy game that runs in the browser, played on a
+                map of Europe against bots. Grow wide by conquest or tall with
+                development and alliances. Early stage, with a large automated
+                test suite and bot-only balance runs.
               </p>
-              <div class="links">
-                <a
-                  class="link ripple"
-                  href="https://github.com/Daniil-Stoljar/Todo-App"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Repo</a
-                >
-              </div>
+              <p class="links">Code available on request</p>
             </article>
-            <article class="project-card tilt">
-              <h3>Job Tracker</h3>
-              <p>
-                A Next.js and TypeScript web app for tracking job opportunities,
-                featuring web scraping to aggregate job listings.
+            <article class="item-card">
+              <p class="item-type mono">Artifact · Rust + Tauri 2 + SvelteKit</p>
+              <h3>RimRust</h3>
+              <p class="item-desc">
+                A desktop mod manager for RimWorld. It scans mods, flags
+                problems, sorts and saves the load order, and installs Workshop
+                mods through SteamCMD. Rust backend with tests, now in user
+                testing.
               </p>
-              <div class="links">
-                <a
-                  class="link ripple"
-                  href="https://github.com/Daniil-Stoljar/job-tracker"
-                  target="_blank"
-                  rel="noopener
-noreferrer"
-                  >Repo</a
-                >
-              </div>
+              <p class="links">Code available on request</p>
             </article>
-            <article class="project-card tilt">
-              <h3>Expenses Tracker</h3>
-              <p>
-                An expense tracking application built with React and Supabase,
-                enabling users to record and manage their personal finances.
+            <article class="item-card">
+              <p class="item-type mono">Artifact · CSS + design tokens</p>
+              <h3>Brass &amp; Umber</h3>
+              <p class="item-desc">
+                My personal design system: night and parchment themes with every
+                text colour checked for WCAG AA contrast, bundled fonts and
+                shared components. This site and RimRust use it.
               </p>
-              <div class="links">
-                <a
-                  class="link ripple"
-                  href="https://github.com/Daniil-Stoljar/Expenses-Tracker"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Repo</a
-                >
-              </div>
+              <p class="links">Code available on request</p>
             </article>
           </div>
         </div>
       </section>
+
       <section id="contact" class="section fade-in contact">
-        <div class="container">
-          <h2>Contact</h2>
-          <p class="lead">Let’s connect!</p>
+        <div class="container narrow">
+          <h2 class="section-title"><span aria-hidden="true">◆</span> Send a Message <span aria-hidden="true">◆</span></h2>
+          <p class="lead">Recruiting a party member? The raven flies fast.</p>
           <ul class="contact-list" role="list">
             <li>
-              <a
-                class="contact-item ripple"
-                href="mailto:daniil.stoljar@gmail.com"
-              >
-                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                <span>daniil.stoljar@gmail.com</span>
+              <!-- Email is assembled by script.js so HTML scrapers can't harvest it -->
+              <a class="contact-item" id="email-link" href="#contact">
+                <span class="contact-glyph" aria-hidden="true">✉</span>
+                <span id="email-text">Email (enable JavaScript to reveal)</span>
               </a>
             </li>
             <li>
               <a
-                class="contact-item ripple"
+                class="contact-item"
                 href="https://www.linkedin.com/in/daniil-stoljar-47b01622b/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                <span class="contact-glyph" aria-hidden="true">in</span>
                 <span>LinkedIn</span>
               </a>
             </li>
             <li>
               <a
-                class="contact-item ripple"
+                class="contact-item"
                 href="https://github.com/Daniil-Stoljar"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <span class="contact-glyph" aria-hidden="true">&lt;/&gt;</span>
                 <span>GitHub</span>
               </a>
             </li>
@@ -246,15 +354,14 @@ noreferrer"
         </div>
       </section>
     </main>
+
     <footer class="footer">
       <div class="container">
-        <p>
-          &copy; <span id="year"></span> Daniil Stoljar. All rights reserved.
+        <p class="mono">
+          ◆ &copy; <span id="year"></span> Daniil Stoljar · No save file was corrupted in the making of this site ◆
         </p>
       </div>
     </footer>
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-outline" aria-hidden="true"></div>
 
     <script src="script.js" defer></script>
   </body>
