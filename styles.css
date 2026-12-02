@@ -47,9 +47,9 @@ body.parchment {
   --parchment: #2a2317;
   --text: #3a3122;
   --text-dim: #6e6248;
-  --gold: #8c6d2f;
-  --gold-soft: rgba(140, 109, 47, 0.35);
-  --gold-faint: rgba(140, 109, 47, 0.1);
+  --gold: #74561a;
+  --gold-soft: rgba(116, 86, 26, 0.35);
+  --gold-faint: rgba(116, 86, 26, 0.1);
   --ember: #a8542a;
   --green: #5d7a4e;
   --shadow: 0 12px 30px rgba(58, 49, 34, 0.18);
@@ -168,7 +168,7 @@ button:focus-visible {
 }
 .nav-links a {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--text-dim);
@@ -294,7 +294,7 @@ button:focus-visible {
 }
 .attr-name {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
   color: var(--text-dim);
@@ -322,6 +322,8 @@ button:focus-visible {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  flex-wrap: wrap; /* no room: the second label moves to a new line */
+  gap: 4px 12px; /* the labels never touch */
   margin-bottom: 7px;
 }
 .xp-title {
@@ -369,7 +371,7 @@ body.parchment .xp-bar {
 }
 .qs dt {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--text-dim);
@@ -685,12 +687,12 @@ body.parchment .xp-bar {
 }
 
 /* ---------- Reveal ---------- */
-.fade-in {
+.js .fade-in {
   opacity: 0;
   transform: translateY(22px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.fade-in.appear {
+.js .fade-in.appear {
   opacity: 1;
   transform: translateY(0);
 }
@@ -700,7 +702,7 @@ body.parchment .xp-bar {
   html {
     scroll-behavior: auto;
   }
-  .fade-in {
+  .js .fade-in {
     opacity: 1;
     transform: none;
     transition: none;
@@ -718,6 +720,14 @@ body.parchment .xp-bar {
   }
 }
 
+/* ---------- Print: show every section, scrolled to or not ---------- */
+@media print {
+  .js .fade-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 760px) {
   .attributes {
@@ -726,7 +736,20 @@ body.parchment .xp-bar {
 }
 @media (max-width: 560px) {
   .nav-links {
-    display: none;
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .nav-links a {
+    display: inline-block;
+    padding: 0.35rem 0;
+  }
+  /* Phones: the nav wraps to three rows, so let it scroll away instead of covering the screen */
+  .navbar {
+    position: static;
+  }
+  .section {
+    scroll-margin-top: 16px;
   }
   .quick-stats {
     flex-direction: column;

@@ -8,6 +8,20 @@
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  /* ---------- Scroll reveals (first, so a later error cannot leave sections hidden) ---------- */
+  const revealIO = new IntersectionObserver(
+    (entries, obs) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add("appear");
+          obs.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.15 }
+  );
+  $$(".fade-in").forEach((el) => revealIO.observe(el));
+
   /* ---------- Smooth anchor scrolling ---------- */
   $$('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
@@ -65,20 +79,6 @@
     }
   }
 
-  /* ---------- Scroll reveals ---------- */
-  const revealIO = new IntersectionObserver(
-    (entries, obs) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add("appear");
-          obs.unobserve(e.target);
-        }
-      }
-    },
-    { threshold: 0.15 }
-  );
-  $$(".fade-in").forEach((el) => revealIO.observe(el));
-
   /* ---------- XP bar fill on load ---------- */
   const xpFill = $(".xp-fill");
   if (xpFill) {
@@ -92,7 +92,24 @@
   const prefersLight =
     window.matchMedia &&
     window.matchMedia("(prefers-color-scheme: light)").matches;
-  const saved = localStorage.getItem("theme");
+  // Some browsers block site storage and throw; the page must still work.
+  const store = {
+    get(k) {
+      try {
+        return localStorage.getItem(k);
+      } catch {
+        return null;
+      }
+    },
+    set(k, v) {
+      try {
+        localStorage.setItem(k, v);
+      } catch {
+        /* storage blocked: ignore */
+      }
+    },
+  };
+  const saved = store.get("theme");
   const initialParchment = saved ? saved === "parchment" : prefersLight;
 
   function setTheme(parchment) {
@@ -104,7 +121,7 @@
       if (icon) icon.textContent = parchment ? "☀" : "☾";
       if (text) text.textContent = parchment ? "Parchment" : "Night";
     }
-    localStorage.setItem("theme", parchment ? "parchment" : "night");
+    store.set("theme", parchment ? "parchment" : "night");
   }
 
   setTheme(initialParchment);
